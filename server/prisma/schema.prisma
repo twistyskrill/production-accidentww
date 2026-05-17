@@ -1,0 +1,299 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  GUEST
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum DeliveryType {
+  PICKUP
+  COURIER
+  POST
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  phone        String?  @unique
+  passwordHash String
+  name         String?
+  role           Role     @default(USER)
+  isBlocked      Boolean  @default(false)
+  loyaltyPoints  Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  orders               Order[]
+  cartItems            CartItem[]
+  favorites            Favorite[]
+  reviews              Review[]
+  refreshTokens        RefreshToken[]
+  loyaltyTransactions  LoyaltyTransaction[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  subtitle    String?
+  description String?
+  price       Int
+  oldPrice    Int?
+  stock       Int      @default(0)
+  isNew       Boolean  @default(false)
+  isVisible   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  categoryId String
+
+  category     Category             @relation(fields: [categoryId], references: [id])
+  images       ProductImage[]
+  optionValues ProductOptionValue[] @relation("ProductToOptionValue")
+  orderItems         OrderItem[]
+  cartItems          CartItem[]
+  favorites          Favorite[]
+  reviews            Review[]
+  stockNotifications StockNotification[]
+
+  @@index([sortOrder])
+  @@map("products")
+}
+
+model ProductOption {
+  id        String               @id @default(cuid())
+  name      String               @unique
+  sortOrder Int                  @default(0)
+  createdAt DateTime             @default(now())
+  values    ProductOptionValue[]
+
+  @@map("product_options")
+}
+
+model ProductOptionValue {
+  id         String        @id @default(cuid())
+  value      String
+  sortOrder  Int           @default(0)
+  priceDelta Int           @default(0)
+  stock      Int?
+  colorHex   String?
+  imageUrl   String?
+  optionId   String
+  option     ProductOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  products   Product[]     @relation("ProductToOptionValue")
+
+  @@unique([optionId, value])
+  @@map("product_option_values")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  url       String
+  sortOrder Int     @default(0)
+  isPrimary Boolean @default(false)
+
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_images")
+}
+
+model Order {
+  id             String       @id @default(cuid())
+  status         OrderStatus  @default(PENDING)
+  statusComment  String?
+  contactName    String
+  contactEmail   String
+  contactPhone   String
+  deliveryType   DeliveryType
+  deliveryAddress String?
+  subtotal       Int
+  discount       Int          @default(0)
+  total          Int
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  pointsUsed     Int  @default(0)
+  pointsEarned   Int  @default(0)
+
+  userId      String?
+  promoCodeId String?
+
+  user      User?       @relation(fields: [userId], references: [id])
+  promoCode PromoCode?  @relation(fields: [promoCodeId], references: [id])
+  items     OrderItem[]
+  loyaltyTransactions LoyaltyTransaction[]
+
+  @@map("orders")
+}
+
+model LoyaltyTransaction {
+  id        String   @id @default(cuid())
+  userId    String
+  orderId   String?
+  type      LoyaltyTxType
+  amount    Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order Order? @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("loyalty_transactions")
+}
+
+enum LoyaltyTxType {
+  EARN
+  SPEND
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  promoCode String?
+  createdAt DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
+model OrderItem {
+  id            String  @id @default(cuid())
+  quantity      Int
+  priceSnapshot Int
+  titleSnapshot String?
+  slugSnapshot  String?
+
+  orderId   String
+  productId String?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@map("order_items")
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  quantity  Int      @default(1)
+  color     String?
+  createdAt DateTime @default(now())
+
+  userId    String
+  productId String
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId, color])
+  @@map("cart_items")
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+
+  userId    String
+  productId String
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("favorites")
+}
+
+model Review {
+  id        String    @id @default(cuid())
+  rating    Int
+  text      String
+  createdAt DateTime  @default(now())
+  replyText String?
+  replyAt   DateTime?
+
+  userId    String
+  productId String
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  images  ReviewImage[]
+
+  @@unique([userId, productId])
+  @@map("reviews")
+}
+
+model ReviewImage {
+  id        String @id @default(cuid())
+  url       String
+  sortOrder Int    @default(0)
+  reviewId  String
+  review    Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@map("review_images")
+}
+
+model StockNotification {
+  id        String   @id @default(cuid())
+  email     String
+  productId String
+  createdAt DateTime @default(now())
+  notified  Boolean  @default(false)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([email, productId])
+  @@map("stock_notifications")
+}
+
+model PromoCode {
+  id              String    @id @default(cuid())
+  code            String    @unique
+  discountPercent Int
+  isActive        Boolean   @default(true)
+  expiresAt       DateTime?
+  usedCount       Int       @default(0)
+  createdAt       DateTime  @default(now())
+
+  orders Order[]
+
+  @@map("promo_codes")
+}

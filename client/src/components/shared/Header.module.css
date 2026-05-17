@@ -1,0 +1,155 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 990;
+  background: #ffffff;
+  height: 92px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  height: 100%;
+  gap: var(--space-48);
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 91px;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+
+.logoLink img {
+  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.navLink {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color var(--dur-fast) ease-in-out;
+  line-height: 1.55;
+}
+
+.navLink:hover {
+  color: var(--color-text-mute);
+}
+
+.navLinkActive {
+  color: var(--color-text);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.menuBtn {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.adminLink {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-mute);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.adminLink:hover {
+  color: var(--color-text);
+}
+
+.userLink {
+  font-size: var(--fs-13);
+  color: var(--color-text-mute);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.userLink:hover {
+  color: var(--color-text);
+}
+
+.mobileMenu {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.96);
+  z-index: 995;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base);
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobileMenuInner {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 34px 0;
+}
+
+.mobileClose {
+  border: 0;
+  background: transparent;
+  font-size: 18px;
+  margin-bottom: 28px;
+}
+
+.mobileLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobileLink {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@media (max-width: 980px) {
+  .nav {
+    display: none;
+  }
+
+  .adminLink,
+  .userLink {
+    display: none;
+  }
+
+  .authBtn {
+    display: none !important;
+  }
+
+  .right {
+    gap: 8px;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+  }
+}

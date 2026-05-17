@@ -1,0 +1,123 @@
+@import './tokens.css';
+
+@font-face {
+  font-family: 'TTFirs';
+  src: url('https://static.tildacdn.com/tild6630-3430-4539-b765-343061653931/TTFirs-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TTFirs';
+  src: url('https://static.tildacdn.com/tild6661-6566-4164-b832-613138366136/TTFirs-Medium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TTFirs';
+  src: url('https://static.tildacdn.com/tild3132-3634-4936-a437-636466316432/TTFirs-Bold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'TTFirs';
+  src: url('https://static.tildacdn.com/tild3132-3634-4936-a437-636466316432/TTFirs-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+input, select, textarea {
+  font-family: var(--font-sans);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  position: relative;
+}
+
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('/fork/static.tildacdn.com/tild6231-3330-4839-b937-393031663665/noise.gif');
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.08;
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .container {
+    max-width: 640px;
+    padding: 0 16px;
+  }
+}
+
+/* Tilda-like utility */
+.t-text {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.t-name {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.t-descr {
+  font-family: var(--font-sans);
+  color: var(--color-text-mute);
+}

@@ -1,0 +1,21 @@
+.tabs { display: inline-flex; gap: var(--space-32); }
+
+.tab {
+  padding: 6px 0;
+  font-size: 20px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-mute);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: color var(--dur-fast) var(--ease-soft), border-color var(--dur-fast) var(--ease-soft);
+}
+
+.tab:hover { color: var(--color-text); }
+
+.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-ink);
+}

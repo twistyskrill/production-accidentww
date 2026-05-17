@@ -1,0 +1,163 @@
+.footer {
+  background: #010101;
+  color: var(--color-text-on-dark);
+  padding: 48px 0 30px;
+  margin-top: var(--space-80);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: var(--space-48);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-24);
+  align-items: center;
+}
+
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity var(--dur-fast);
+  width: 25px;
+  height: 25px;
+}
+
+.socialLink:hover {
+  opacity: 1;
+}
+
+.copyright {
+  font-size: var(--fs-12);
+  color: rgba(236, 236, 234, 0.5);
+  margin-top: var(--space-32);
+}
+
+.newsletter {
+  margin-top: 24px;
+  max-width: 320px;
+}
+
+.newsletterText {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.newsletterRow {
+  display: flex;
+  gap: 0;
+}
+
+.newsletterInput {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: none;
+  color: #fff;
+  padding: 0 12px;
+  height: 40px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.newsletterInput::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+
+.newsletterBtn {
+  width: 40px;
+  height: 40px;
+  background: #5e5e5e;
+  color: #000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.newsletterBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.newsletterBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.newsletterDone {
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 320px;
+}
+
+.newsletterDoneLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 6px;
+}
+
+.newsletterPromo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  font-family: var(--font-sans);
+}
+
+.newsletterHint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 8px 0 0;
+}
+
+.col {
+  /* intentionally empty — just a layout wrapper */
+}
+
+.colTitle {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  margin: 0 0 var(--space-16);
+  color: var(--color-text-on-dark);
+}
+
+.colLinks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.colLink {
+  font-size: var(--fs-13);
+  color: rgba(236, 236, 234, 0.55);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.colLink:hover {
+  color: var(--color-text-on-dark);
+}

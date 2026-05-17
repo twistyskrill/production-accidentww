@@ -1,0 +1,105 @@
+.section {
+  padding-bottom: 60px;
+  background: var(--color-bg);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 48px;
+  align-items: stretch;
+}
+
+.searchCell {
+  min-width: 0;
+}
+
+.selectCell {
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 90px 40px;
+}
+
+.cardWrap {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: cardIn 420ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes cardIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: var(--space-96) 0;
+  color: var(--color-text-mute);
+  font-size: var(--fs-16);
+}
+
+.skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 90px 40px;
+}
+
+.skeletonCard {
+  text-align: center;
+}
+
+.skeletonImg {
+  width: 100%;
+  aspect-ratio: 10 / 11;
+  background: var(--color-surface-2);
+  margin-bottom: var(--space-16);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLine {
+  height: 20px;
+  background: var(--color-surface-2);
+  border-radius: 4px;
+  margin: 0 auto 8px;
+  width: 70%;
+}
+
+.skeletonLineSm {
+  height: 16px;
+  background: var(--color-surface-2);
+  border-radius: 4px;
+  width: 40%;
+  margin: 0 auto;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@media (max-width: 960px) {
+  .grid,
+  .skeleton {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .grid,
+  .skeleton {
+    gap: 28px 12px;
+  }
+}

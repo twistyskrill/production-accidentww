@@ -1,0 +1,44 @@
+.label { display: block; }
+
+.labelText {
+  display: block;
+  font-size: var(--fs-13);
+  color: var(--color-text-mute);
+  margin-bottom: var(--space-6);
+}
+
+.wrap { position: relative; }
+
+.select {
+  width: 100%;
+  height: 48px;
+  padding: 0 44px 0 16px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: var(--color-surface);
+  font-size: 16px;
+  color: var(--color-text);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.select:focus { background: #f7f7f7; }
+.select:hover { background: #fafafa; }
+
+.chevron {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-mute);
+  pointer-events: none;
+}
+
+.hint {
+  font-size: var(--fs-12);
+  color: var(--color-text-faint);
+  margin-top: var(--space-6);
+}

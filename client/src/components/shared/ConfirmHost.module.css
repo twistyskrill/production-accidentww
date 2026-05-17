@@ -1,0 +1,23 @@
+.body {
+  padding: 8px 4px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  color: var(--color-text);
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 24px;
+  color: var(--color-text);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}

@@ -1,0 +1,72 @@
+.page {
+  padding: 60px 0 80px;
+  background: var(--color-bg);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  margin: 0 0 40px;
+}
+
+.body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text);
+  max-width: 1000px;
+}
+
+.body h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+  color: var(--color-text);
+}
+
+.body h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+  color: var(--color-text);
+}
+
+.body p {
+  margin: 0 0 14px;
+}
+
+.body ul,
+.body ol {
+  padding-left: 22px;
+  margin: 0 0 16px;
+}
+
+.body li {
+  margin: 0 0 8px;
+}
+
+.body strong {
+  font-weight: 600;
+}
+
+.body a {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 64px 0 48px;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .body {
+    font-size: 14px;
+  }
+}

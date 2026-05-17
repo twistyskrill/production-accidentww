@@ -1,0 +1,16 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  border: none;
+  transition: background var(--dur-fast) var(--ease-soft);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn:hover {
+  background: rgba(11, 11, 11, 0.06);
+}

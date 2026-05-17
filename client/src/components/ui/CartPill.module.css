@@ -1,0 +1,70 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: 999px;
+  border: 1px solid #000;
+  padding: 0;
+  height: 45px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: opacity var(--dur-fast);
+  font-family: var(--font-sans);
+}
+
+.pill:hover { opacity: 0.92; }
+
+.total {
+  padding: 0 14px 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  color: #000;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #000;
+  color: #fff;
+  font-size: 10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.action {
+  background: #000;
+  color: #fff;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+@media (max-width: 640px) {
+  .total { display: none; }
+  .action { padding: 0 18px; font-size: 13px; }
+}

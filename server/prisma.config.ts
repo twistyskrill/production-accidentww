@@ -1,0 +1,19 @@
+import { defineConfig } from 'prisma/config';
+import 'dotenv/config';
+
+export default defineConfig({
+  earlyAccess: true,
+  schema: 'prisma/schema.prisma',
+  datasource: {
+    url: process.env.DATABASE_URL!,
+  },
+  migrate: {
+    seed: 'ts-node-dev --transpile-only prisma/seed.ts',
+    async adapter() {
+      const { PrismaPg } = await import('@prisma/adapter-pg');
+      const { Pool } = await import('pg');
+      const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+      return new PrismaPg(pool);
+    },
+  },
+});

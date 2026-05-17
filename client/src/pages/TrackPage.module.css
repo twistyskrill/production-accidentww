@@ -1,0 +1,269 @@
+.page {
+  padding: 60px 0 100px;
+  background: var(--color-bg);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  color: var(--color-text);
+}
+
+.hint {
+  font-size: 16px;
+  color: var(--color-text-mute);
+  margin: 0 0 32px;
+  max-width: 640px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.submitBtn {
+  height: 48px;
+}
+
+.error {
+  font-size: 14px;
+  color: var(--color-discount);
+  padding: 12px 16px;
+  border: 1px solid var(--color-discount);
+  margin-bottom: 24px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid #000;
+  padding: 32px;
+  max-width: 760px;
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.orderId {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-text-faint);
+  font-weight: 500;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.statusBadge {
+  background: #000;
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.statusCancelled {
+  background: var(--color-discount);
+  color: #fff;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.stageDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  z-index: 1;
+  transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+
+.stageDotDone {
+  background: #000;
+  border-color: #000;
+}
+
+.stageLabel {
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--color-text-mute);
+  text-align: center;
+}
+
+.stageLine {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  right: -50%;
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.stageLineDone {
+  background: #000;
+}
+
+.comment {
+  font-size: 13px;
+  color: var(--color-text-mute);
+  font-style: italic;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  background: var(--color-bg);
+  border-left: 3px solid #000;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 14px;
+}
+
+.row .label {
+  display: inline;
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+
+.row span:last-child {
+  text-align: right;
+  color: var(--color-text);
+}
+
+.items {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.itemImg {
+  width: 56px;
+  height: 56px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.itemImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.itemMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemMeta {
+  font-size: 12px;
+  color: var(--color-text-mute);
+}
+
+.totals {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--color-text-mute);
+  padding: 4px 0;
+}
+
+.totalFinal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 18px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.totalFinal strong {
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .stageLabel {
+    font-size: 10px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

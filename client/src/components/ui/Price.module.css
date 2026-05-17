@@ -1,0 +1,18 @@
+.price {
+  display: inline-flex;
+  gap: var(--space-8);
+  align-items: baseline;
+}
+
+.current { font-weight: var(--fw-regular); }
+.sm .current { font-size: var(--fs-14); }
+.md .current { font-size: 18px; }
+.lg .current { font-size: var(--fs-22); font-weight: var(--fw-medium); }
+
+.old {
+  color: #bdbdbd;
+  text-decoration: line-through;
+}
+.sm .old { font-size: var(--fs-13); }
+.md .old { font-size: 18px; }
+.lg .old { font-size: var(--fs-16); }

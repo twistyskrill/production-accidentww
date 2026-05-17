@@ -1,0 +1,163 @@
+.page {
+  padding: 60px 0 100px;
+  background: var(--color-bg);
+  min-height: calc(100vh - var(--header-h));
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--color-text);
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--color-text-mute);
+  margin: 0 0 40px;
+}
+
+.loading,
+.empty {
+  padding: 80px 0;
+  text-align: center;
+  color: var(--color-text-mute);
+}
+
+.grid {
+  columns: 4 240px;
+  column-gap: 12px;
+}
+
+.cell {
+  display: block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.cell img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms ease-out;
+}
+
+.cell:hover img {
+  transform: scale(1.04);
+}
+
+.cellOverlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 12px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+  color: #fff;
+  font-family: var(--font-sans);
+  text-align: left;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.cell:hover .cellOverlay {
+  opacity: 1;
+}
+
+.cellRating {
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+.cellTitle {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  cursor: zoom-out;
+}
+
+.lightboxInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  cursor: default;
+  max-width: 92vw;
+  max-height: 92vh;
+}
+
+.lightboxImg {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.lightboxInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+
+.lightboxStars {
+  letter-spacing: 2px;
+  color: #fff;
+}
+
+.lightboxAuthor {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lightboxLink {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid #fff;
+  padding-bottom: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 16px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    columns: 2 140px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}

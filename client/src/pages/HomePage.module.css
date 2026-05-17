@@ -1,0 +1,251 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-h));
+  min-height: 540px;
+  background: #000000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.heroFilter {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.7));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heroArrow {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: arrowBounce 2s ease-in-out infinite;
+}
+
+.heroArrow svg {
+  fill: #ffffff;
+  display: block;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+.heading {
+  width: 100%;
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  min-height: 182px;
+}
+
+.headingText {
+  font-size: var(--fs-40);
+  font-weight: var(--fw-semibold);
+  margin: 0;
+  line-height: var(--lh-normal);
+  color: var(--color-text);
+}
+
+.separator {
+  height: 90px;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.separatorLine {
+  width: 1000px;
+  max-width: calc(100% - 64px);
+  height: 1px;
+  background: var(--color-ink);
+}
+
+.showcase {
+  background: var(--color-bg);
+  padding: 0 0 80px;
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.showcaseItem {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-surface-2);
+}
+
+.showcaseItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease-out;
+}
+
+.showcaseItem:hover img {
+  transform: scale(1.04);
+}
+
+.contacts {
+  background: var(--color-surface);
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 550px;
+}
+
+.contactsInner {
+  text-align: left;
+  display: block;
+}
+
+.contactsTitle {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #000000;
+  margin: 0 0 var(--space-24);
+  max-width: 720px;
+}
+
+.contactsBody {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #000000;
+  margin: 0 0 var(--space-32);
+  max-width: 1000px;
+}
+
+.contactsMuted {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #909090;
+  margin: 0 0 var(--space-40);
+  max-width: 900px;
+}
+
+.contactsBtns {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contactsBtnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #000000;
+  text-decoration: none;
+  transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.contactsBtnOutline:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.contactsBtnFill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #000000;
+  border: 1px solid #000000;
+  text-decoration: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.contactsBtnFill:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 960px) {
+  .showcaseGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    height: 100vh;
+    min-height: 480px;
+  }
+
+  .heading {
+    min-height: 140px;
+  }
+
+  .headingText {
+    font-size: 32px;
+  }
+
+  .showcaseGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts {
+    padding: 48px 0;
+    min-height: 600px;
+  }
+
+  .contactsTitle {
+    font-size: 28px;
+  }
+
+  .contactsBody,
+  .contactsMuted {
+    font-size: 14px;
+  }
+
+  .contactsBtns {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contactsBtnOutline {
+    width: 100%;
+    height: 44px;
+  }
+
+  .contactsBtnFill {
+    width: 100%;
+    height: 44px;
+  }
+}

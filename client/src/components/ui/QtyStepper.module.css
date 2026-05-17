@@ -1,0 +1,12 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.value {
+  min-width: 18px;
+  text-align: center;
+  font-size: var(--fs-15);
+  font-weight: var(--fw-medium);
+}

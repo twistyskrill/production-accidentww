@@ -1,0 +1,339 @@
+.page {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-96);
+}
+
+.pageHeader {
+  margin-bottom: var(--space-40);
+}
+
+.pageTitle {
+  font-size: var(--fs-32);
+  font-weight: var(--fw-bold);
+  margin: 0 0 var(--space-8);
+}
+
+.pageSubtitle {
+  font-size: var(--fs-14);
+  color: var(--color-text-mute);
+  margin: 0;
+}
+
+.tabs {
+  margin-bottom: var(--space-40);
+}
+
+/* Guard view */
+.guard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: var(--space-24);
+}
+
+.guardText {
+  font-size: var(--fs-16);
+  color: var(--color-text-mute);
+}
+
+/* Orders tab */
+.loading {
+  color: var(--color-text-mute);
+}
+
+.emptyBox {
+  text-align: center;
+  padding: var(--space-64) 0;
+}
+
+.emptyText {
+  font-size: var(--fs-15);
+  color: var(--color-text-mute);
+  margin-bottom: var(--space-24);
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.order {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.orderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16) var(--space-24);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.orderMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.orderMetaLabel {
+  font-size: var(--fs-12);
+  color: var(--color-text-faint);
+  margin-bottom: 2px;
+}
+
+.orderMetaValue {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+}
+
+.orderMetaDate {
+  font-size: var(--fs-13);
+}
+
+.orderMetaTotal {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
+}
+
+.orderStatusRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.orderComment {
+  font-size: var(--fs-12);
+  color: var(--color-text-faint);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusPill {
+  font-size: var(--fs-12);
+  font-weight: var(--fw-medium);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.trackLink {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-text);
+  padding-bottom: 1px;
+  text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.trackLink:hover {
+  opacity: 0.65;
+}
+
+.orderItems {
+  padding: var(--space-16) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.orderItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.orderItemImg {
+  width: 56px;
+  height: 56px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.orderItemImg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.orderItemInfo {
+  flex: 1;
+}
+
+.orderItemLink {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.orderItemLink:hover {
+  text-decoration: underline;
+}
+
+.orderItemDetail {
+  font-size: var(--fs-12);
+  color: var(--color-text-faint);
+}
+
+.orderItemTotal {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+  flex-shrink: 0;
+}
+
+/* Profile tab */
+.profileForm {
+  max-width: 480px;
+}
+
+.loyaltyCard {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+
+.loyaltyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.loyaltyLabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 4px;
+}
+
+.loyaltyValue {
+  font-size: 32px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  line-height: 1;
+}
+
+.loyaltyHint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.5;
+  text-align: right;
+  max-width: 240px;
+}
+
+.loyaltyList {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.loyaltyTx {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.loyaltyTxMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.loyaltyEarn {
+  color: #6ad19c;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.loyaltySpend {
+  color: #ff9080;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.loyaltyTxNote {
+  color: rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loyaltyTxDate {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .loyaltyHead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .loyaltyHint {
+    text-align: left;
+    max-width: none;
+  }
+}
+
+.profileFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.passwordSection {
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-border);
+}
+
+.passwordHint {
+  font-size: var(--fs-13);
+  color: var(--color-text-mute);
+  margin: 0 0 var(--space-16);
+}
+
+.passwordFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.profileActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+}
+
+.savedMsg {
+  font-size: var(--fs-13);
+  color: #2E7D5B;
+}
+
+/* Favorites tab */
+.favGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-32) var(--space-48);
+}
